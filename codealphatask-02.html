@@ -1,0 +1,100 @@
+<style>
+h1 { text-align: center;}
+table {
+  border-collapse: collapse;
+  border-radius: 5px;
+}
+table.center {
+  margin-left: auto;
+  margin-right: auto;
+}
+td, th {
+  border: 1px solid #eee;
+  text-align: left;
+  /* Uncomment below and see */
+  /* background-color: #eee; */
+  padding: 8px;
+}
+input[type="button"] {
+  background-color: #eee;
+  color: #111;
+  width: 100%;
+  border-radius: 5px;
+}
+
+input[type="text"] {
+  background-color: white;
+  width: 95%;
+  border-radius: 5px;
+}
+</style>
+<body>
+<h1>Simple Calculator</h1>
+
+<!-- Table to show calculator -->
+<table class="center">
+
+  <!-- row to have result display and clear result  -->
+  <tr>
+    <td colspan="3">
+      <input type="text" id="result" />
+    </td>
+
+    <!-- clearResult() function will clear result textbox -->
+    <td>
+      <input type="button" value="c" onclick="clearResult()" />
+    </td>
+  </tr>
+
+  <!-- numeric and operator button rows starts  -->
+  <!-- create button and assign value to each button -->
+  <tr>
+    <!-- displayValue("1") will be called -->
+    <td><input type="button" value="1" onclick="displayValue('1')" /> </td>
+    <td><input type="button" value="2" onclick="displayValue('2')" /> </td>
+    <td><input type="button" value="3" onclick="displayValue('3')" /> </td>
+    <td><input type="button" value="/" onclick="displayValue('/')" /> </td>
+  </tr>
+  <tr>
+    <td><input type="button" value="4" onclick="displayValue('4')" /> </td>
+    <td><input type="button" value="5" onclick="displayValue('5')" /> </td>
+    <td><input type="button" value="6" onclick="displayValue('6')" /> </td>
+    <td><input type="button" value="-" onclick="displayValue('-')" /> </td>
+  </tr>
+  <tr>
+    <td><input type="button" value="7" onclick="displayValue('7')" /> </td>
+    <td><input type="button" value="8" onclick="displayValue('8')" /> </td>
+    <td><input type="button" value="9" onclick="displayValue('9')" /> </td>
+    <td><input type="button" value="+" onclick="displayValue('+')" /> </td>
+  </tr>
+  
+  <!-- last row  -->
+  <tr>
+    <td><input type="button" value="." onclick="displayValue('.')" /> </td>
+    <td><input type="button" value="0" onclick="displayValue('0')" /> </td>
+
+    <!-- solve() will evaluate value and display to result -->
+    <td><input type="button" value="=" onclick="solve()" /> </td>
+
+    <td><input type="button" value="*" onclick="displayValue('*')" /> </td>
+  </tr>
+  <!-- numeric and operator button rows ends  -->
+</table>
+</body>
+<script>
+  function displayValue(val) {
+  document.getElementById("result").value += val;
+}
+
+// evaluates the digit and return result
+function solve() {
+  let x = document.getElementById("result").value;
+  let y = eval(x);
+  document.getElementById("result").value = y;
+}
+
+// clear the result
+function clearResult() {
+  document.getElementById("result").value = "";
+}
+  </script>
